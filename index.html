@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portafolio - Josep Tunque</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50">
+
+  <!-- Navbar -->
+  <nav class="bg-blue-600 text-white p-4 flex justify-between items-center shadow-md">
+    <h1 class="text-xl font-bold">Josep Tunque</h1>
+    <ul class="flex gap-6">
+      <li><a href="tareas.html" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-100">Tareas</a></li>
+    </ul>
+      <li><a href="login.html" class="bg-white text-blue-600 px-4 py-2 rounded-lg hover:bg-gray-100">login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Portada -->
+  <section class="py-20 bg-gradient-to-b from-blue-600 to-blue-400 text-white">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-10 text-center md:text-left">
+      <!-- Imagen -->
+      <img src="img/pepadearbol.png" alt="travesañaso" 
+           class="w-48 h-48 rounded-full border-4 border-white shadow-lg">
+      
+      <!-- Texto -->
+      <div>
+        <h1 class="text-4xl font-bold mb-4">¡Hola! Soy Josep Tunque</h1>
+        <p class="text-lg mb-6">Desarrollador Web | Estudiante de Ingeniería de Software</p>
+        <a href="#about" class="bg-white text-blue-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition">Sobre mí</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre mí -->
+  <section id="about" class="max-w-5xl mx-auto py-20 px-6 text-center">
+    <h2 class="text-4xl font-bold mb-8">Sobre mí</h2>
+
+    <p class="text-gray-700 text-lg leading-relaxed mb-8">
+      ¡Hola! Soy <span class="font-semibold text-blue-600">Josep Tunque</span>, 
+      un apasionado del desarrollo de software y la tecnología.  
+      Actualmente me especializo en <strong>desarrollo web</strong> y me interesa crear soluciones digitales
+      que sean tanto funcionales como atractivas visualmente.
+    </p>
+
+    <p class="text-gray-700 text-lg leading-relaxed mb-8">
+      Me considero una persona <strong>proactiva, curiosa y en constante aprendizaje</strong>.  
+      Disfruto trabajar en proyectos que representen un desafío y me permitan mejorar mis habilidades.  
+      Mi meta es combinar creatividad con lógica para construir aplicaciones eficientes y fáciles de usar.
+    </p>
+
+    <!-- Habilidades -->
+    <div class="mt-12">
+      <h3 class="text-2xl font-bold mb-6">Mis Habilidades</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732212.png" class="w-12 mx-auto mb-2" alt="HTML">
+          <p class="font-semibold">HTML5</p>
+        </div>
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" class="w-12 mx-auto mb-2" alt="CSS">
+          <p class="font-semibold">CSS3 / Tailwind</p>
+        </div>
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" class="w-12 mx-auto mb-2" alt="JS">
+          <p class="font-semibold">JavaScript</p>
+        </div>
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968381.png" class="w-12 mx-auto mb-2" alt="Python">
+          <p class="font-semibold">Python</p>
+        </div>
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png" class="w-12 mx-auto mb-2" alt="Git">
+          <p class="font-semibold">Git & GitHub</p>
+        </div>
+        <div class="bg-white shadow-md p-4 rounded-lg hover:shadow-lg transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/753/753244.png" class="w-12 mx-auto mb-2" alt="Responsive">
+          <p class="font-semibold">Responsive Design</p>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="mt-16">
+      <h3 class="text-2xl font-bold mb-6">Mis Intereses</h3>
+      <p class="text-gray-700 text-lg leading-relaxed max-w-3xl mx-auto">
+        Me apasiona crear interfaces intuitivas y eficientes, aprender nuevas tecnologías,
+        colaborar en proyectos innovadores y desarrollar aplicaciones que impacten positivamente en los usuarios.
+        En el futuro, deseo profundizar en <strong>inteligencia artificial</strong> y <strong>desarrollo full-stack</strong>.
+      </p>
+    </div>
+  </section>
+
+  <section id="projects" class="bg-gray-100 py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <h2 class="text-3xl font-bold text-center mb-12">Proyectos Destacados</h2>
+
+   
+      <div class="text-center mb-10">
+        <input type="file" id="projectInput" accept="image/*" class="hidden">
+        <button onclick="document.getElementById('projectInput').click()" 
+                class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700">
+          Subir Nuevo Proyecto
+        </button>
+      </div>
+
+
+      <div id="projectGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl p-6 transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/906/906334.png" class="w-20 mx-auto mb-4" alt="Proyecto">
+          <h3 class="text-xl font-semibold mb-2">Gestor de Tareas</h3>
+          <p class="text-gray-600">Aplicación web que permite gestionar y organizar tareas de manera eficiente.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl p-6 transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/1048/1048953.png" class="w-20 mx-auto mb-4" alt="Proyecto">
+          <h3 class="text-xl font-semibold mb-2">Portafolio Web</h3>
+          <p class="text-gray-600">Página personal desarrollada con HTML, TailwindCSS y JavaScript para mostrar mis trabajos.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg hover:shadow-xl p-6 transition">
+          <img src="https://cdn-icons-png.flaticon.com/512/2305/2305874.png" class="w-20 mx-auto mb-4" alt="Proyecto">
+          <h3 class="text-xl font-semibold mb-2">Mini Juegos</h3>
+          <p class="text-gray-600">Colección de juegos interactivos hechos en JavaScript puro para practicar lógica de programación.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="max-w-4xl mx-auto py-16 px-4 text-center">
+    <h2 class="text-3xl font-bold mb-6">Contacto</h2>
+    <p class="text-gray-700 mb-6">¿Quieres colaborar o saber más de mis proyectos? Contáctame:</p>
+    <a href="mailto:josep.tunque@example.com" class="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700">Enviar Email</a>
+  </section>
+
+  <footer class="bg-blue-600 text-white text-center py-4">
+    © 2025 Josep Tunque - Todos los derechos reservados
+  </footer>
+
+
+  <script>
+    const projectInput = document.getElementById('projectInput');
+    const projectGrid = document.getElementById('projectGrid');
+
+    projectInput.addEventListener('change', function(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const projectCard = document.createElement('div');
+        projectCard.className = "bg-white rounded-2xl shadow-lg hover:shadow-xl p-6 transition";
+        projectCard.innerHTML = `
+          <img src="${e.target.result}" class="w-20 mx-auto mb-4" alt="Proyecto Subido">
+          <h3 class="text-xl font-semibold mb-2">${file.name}</h3>
+          <p class="text-gray-600">Proyecto agregado recientemente.</p>
+        `;
+        projectGrid.appendChild(projectCard);
+      };
+      reader.readAsDataURL(file);
+
+      projectInput.value = '';
+    });
+  </script>
+
+</body>
+</html>

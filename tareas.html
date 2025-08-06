@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tareas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center py-10">
+
+  <h1 class="text-3xl font-bold mb-8">Lista de Tareas</h1>
+
+  <!-- Contenedor de tareas -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 px-4 max-w-6xl" id="taskContainer">
+    
+    <!-- Tarjeta ejemplo -->
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="1">
+      <a href="tareas/tarea1.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 1</h2>
+      </a>
+      <!-- Botones principales -->
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(1)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(1)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(1)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+      <!-- Botón Subir Proyecto separado -->
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="2">
+      <a href="tareas/tarea2.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 2</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(2)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(2)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(2)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="3">
+      <a href="tareas/tarea3.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 3</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(3)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(3)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(3)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="5">
+      <a href="tareas/tarea5.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 5</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(5)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(5)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(5)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="7">
+      <a href="tareas/tarea7.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 7</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(7)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(7)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(7)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="8">
+      <a href="tareas/tarea8.pdf" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 8</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(8)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(8)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(8)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md hover:shadow-xl transition p-6 flex flex-col items-center" data-task="10">
+      <a href="tareas/tarea10.docx" target="_blank" class="flex flex-col items-center mb-4 pdf-link">
+        <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="w-16 mb-2" alt="PDF">
+        <h2 class="text-lg font-semibold task-title">Tarea 10</h2>
+      </a>
+      <div class="flex gap-2 mt-auto">
+        <button onclick="editTask(10)" class="bg-yellow-400 hover:bg-yellow-500 text-white px-3 py-1 rounded-lg text-sm">Editar</button>
+        <button onclick="prepareUpload(10)" class="bg-green-500 hover:bg-green-600 text-white px-3 py-1 rounded-lg text-sm">Subir</button>
+        <button onclick="deleteTask(10)" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded-lg text-sm">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input oculto para subir archivos -->
+  <input type="file" id="fileInput" accept=".pdf,.doc,.docx" class="hidden">
+  <input type="file" id="projectInput" accept=".zip,.rar" class="hidden">
+
+<script>
+  const fileInput = document.getElementById("fileInput");
+  const projectInput = document.getElementById("projectInput");
+  let currentUploadTask = null;
+
+  function editTask(num) {
+    const card = document.querySelector(`div[data-task='${num}']`);
+    const title = card.querySelector(".task-title");
+    const newName = prompt("Nuevo nombre para la tarea:", title.textContent);
+    if (newName) title.textContent = newName;
+  }
+
+  function prepareUpload(num) {
+    currentUploadTask = num;
+    fileInput.click();
+  }
+
+  function uploadProject(num) {
+    currentUploadTask = num;
+    projectInput.click();
+  }
+
+  fileInput.addEventListener("change", function() {
+    if (!currentUploadTask || this.files.length === 0) return;
+    const file = this.files[0];
+    const card = document.querySelector(`div[data-task='${currentUploadTask}']`);
+    const link = card.querySelector(".pdf-link");
+    const fileURL = URL.createObjectURL(file);
+    link.href = fileURL;
+    link.querySelector(".task-title").textContent = file.name;
+    alert(`Se ha subido un nuevo archivo para Tarea ${currentUploadTask}`);
+    this.value = "";
+    currentUploadTask = null;
+  });
+
+  projectInput.addEventListener("change", function() {
+    if (!currentUploadTask || this.files.length === 0) return;
+    const file = this.files[0];
+    alert(`Se ha subido el proyecto: ${file.name} para la Tarea ${currentUploadTask}`);
+    this.value = "";
+    currentUploadTask = null;
+  });
+
+  function deleteTask(num) {
+    const card = document.querySelector(`div[data-task='${num}']`);
+    if (confirm(`¿Seguro que deseas eliminar la Tarea ${num}?`)) {
+      card.remove();
+    }
+  }
+</script>
+
+</body>
+</html>

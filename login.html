@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-xl rounded-xl p-8 w-full max-w-md">
+    <h1 class="text-2xl font-bold mb-6 text-center">Iniciar Sesión / Crear Usuario</h1>
+    
+    <input id="username" type="text" placeholder="Usuario" class="w-full p-3 mb-3 border rounded-lg">
+    <input id="password" type="password" placeholder="Contraseña" class="w-full p-3 mb-3 border rounded-lg">
+
+    <div class="flex gap-3">
+      <button onclick="login()" class="w-1/2 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">Iniciar Sesión</button>
+      <button onclick="register()" class="w-1/2 bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">Crear Usuario</button>
+    </div>
+
+    <p id="msg" class="text-center text-red-500 mt-4"></p>
+  </div>
+
+  <script>
+    function register() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+
+      if(!user || !pass) {
+        msg.textContent = "Completa todos los campos.";
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+      if(users[user]) {
+        msg.textContent = "Usuario ya existe.";
+        return;
+      }
+
+      users[user] = pass;
+      localStorage.setItem("users", JSON.stringify(users));
+      msg.style.color = "green";
+      msg.textContent = "Usuario creado. Ahora inicia sesión.";
+    }
+
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      const msg = document.getElementById("msg");
+
+      let users = JSON.parse(localStorage.getItem("users")) || {};
+      if(users[user] && users[user] === pass) {
+        localStorage.setItem("loggedUser", user);
+        window.location.href = "index.html";
+      } else {
+        msg.textContent = "Usuario o contraseña incorrectos.";
+      }
+    }
+  </script>
+</body>
+</html>
